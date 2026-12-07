@@ -1,78 +1,75 @@
 // =========================================
 // CHẤM CÔNG NHANH
 // DESIGN BY THĂNG QUANG
-// VERSION 2.2
+// VERSION 2.4
 // =========================================
 
-const CACHE_NAME = "cham-cong-nhanh-v2.2";
+const CACHE_NAME = "cham-cong-nhanh-v2.4";
 
 const FILES = [
     "./",
     "./index.html",
     "./style.css",
     "./app.js",
-    "./manifest.json",
-    "./icons/icon-192.png",
-    "./icons/icon-512.png",
+    "./manifest.json"
+];
+
+const ICONS = [
     "./icons/chamcong.png",
     "./icons/chamcong2.png"
 ];
-
-// Cài đặt bộ nhớ ngoại tuyến
 
 self.addEventListener("install", event => {
 
     event.waitUntil(
 
-        caches.open(CACHE_NAME)
+        (async () => {
 
-            .then(cache => {
+            const cache = await caches.open(CACHE_NAME);
 
-                return cache.addAll(FILES);
+            await cache.addAll(FILES);
 
-            })
+            await Promise.allSettled(
+                ICONS.map(file => cache.add(file))
+            );
 
-            .then(() => self.skipWaiting())
+            await self.skipWaiting();
+
+        })()
 
     );
 
 });
-
-// Xóa cache của phiên bản cũ
 
 self.addEventListener("activate", event => {
 
     event.waitUntil(
 
-        caches.keys()
+        (async () => {
 
-            .then(keys => {
+            const keys = await caches.keys();
 
-                return Promise.all(
+            await Promise.all(
 
-                    keys.filter(key =>
+                keys.filter(key =>
 
-                        (
-                            key.startsWith("pink-salary-") ||
-                            key.startsWith("so-luong-") ||
-                            key.startsWith("cham-cong-nhanh-")
-                        ) &&
+                    (
+                        key.startsWith("pink-salary-") ||
+                        key.startsWith("so-luong-") ||
+                        key.startsWith("cham-cong-nhanh-")
+                    ) && key !== CACHE_NAME
 
-                        key !== CACHE_NAME
+                ).map(key => caches.delete(key))
 
-                    ).map(key => caches.delete(key))
+            );
 
-                );
+            await self.clients.claim();
 
-            })
-
-            .then(() => self.clients.claim())
+        })()
 
     );
 
 });
-
-// Xử lý mạng và chế độ offline
 
 self.addEventListener("fetch", event => {
 
@@ -80,13 +77,8 @@ self.addEventListener("fetch", event => {
 
     if (
         request.method !== "GET" ||
-
-        new URL(request.url).origin !==
-            self.location.origin ||
-
-        !request.url.startsWith(
-            self.registration.scope
-        )
+        new URL(request.url).origin !== self.location.origin ||
+        !request.url.startsWith(self.registration.scope)
     ) {
         return;
     }
@@ -117,21 +109,15 @@ self.addEventListener("fetch", event => {
                 const cached = await cache.match(request);
 
                 if (cached) {
-
                     return cached;
-
                 }
 
                 if (request.mode === "navigate") {
 
-                    const page = await cache.match(
-                        "./index.html"
-                    );
+                    const page = await cache.match("./index.html");
 
                     if (page) {
-
                         return page;
-
                     }
 
                 }
