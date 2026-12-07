@@ -1,70 +1,44 @@
 // =========================================
 // CHẤM CÔNG NHANH
 // DESIGN BY THĂNG QUANG
-// SERVICE WORKER
+// VERSION 2.2
 // =========================================
 
-const CACHE_NAME = "cham-cong-nhanh-v2.1";
+const CACHE_NAME = "cham-cong-nhanh-v2.2";
 
 const FILES = [
-
     "./",
-
     "./index.html",
-
     "./style.css",
-
     "./app.js",
-
-    "./manifest.json"
-
-];
-
-const OPTIONAL_FILES = [
-
+    "./manifest.json",
     "./icons/icon-192.png",
-
-    "./icons/icon-512.png"
-
+    "./icons/icon-512.png",
+    "./icons/chamcong.png",
+    "./icons/chamcong2.png"
 ];
 
-// Cài đặt ứng dụng
+// Cài đặt bộ nhớ ngoại tuyến
 
 self.addEventListener("install", event => {
 
     event.waitUntil(
 
-        (async () => {
+        caches.open(CACHE_NAME)
 
-            const cache = await caches.open(
+            .then(cache => {
 
-                CACHE_NAME
+                return cache.addAll(FILES);
 
-            );
+            })
 
-            await cache.addAll(FILES);
-
-            // Thiếu icon vẫn cho phép chạy thử app
-
-            await Promise.allSettled(
-
-                OPTIONAL_FILES.map(
-
-                    file => cache.add(file)
-
-                )
-
-            );
-
-            await self.skipWaiting();
-
-        })()
+            .then(() => self.skipWaiting())
 
     );
 
 });
 
-// Xóa cache phiên bản cũ
+// Xóa cache của phiên bản cũ
 
 self.addEventListener("activate", event => {
 
@@ -72,25 +46,25 @@ self.addEventListener("activate", event => {
 
         caches.keys()
 
-            .then(keys => Promise.all(
+            .then(keys => {
 
-                keys.filter(key =>
+                return Promise.all(
 
-                    (
+                    keys.filter(key =>
 
-                        key.startsWith("pink-salary-") ||
+                        (
+                            key.startsWith("pink-salary-") ||
+                            key.startsWith("so-luong-") ||
+                            key.startsWith("cham-cong-nhanh-")
+                        ) &&
 
-                        key.startsWith("so-luong-") ||
+                        key !== CACHE_NAME
 
-                        key.startsWith("cham-cong-nhanh-")
+                    ).map(key => caches.delete(key))
 
-                    ) &&
+                );
 
-                    key !== CACHE_NAME
-
-                ).map(key => caches.delete(key))
-
-            ))
+            })
 
             .then(() => self.clients.claim())
 
@@ -98,14 +72,13 @@ self.addEventListener("activate", event => {
 
 });
 
-// Xử lý yêu cầu mạng
+// Xử lý mạng và chế độ offline
 
 self.addEventListener("fetch", event => {
 
     const request = event.request;
 
     if (
-
         request.method !== "GET" ||
 
         new URL(request.url).origin !==
@@ -114,35 +87,25 @@ self.addEventListener("fetch", event => {
         !request.url.startsWith(
             self.registration.scope
         )
-
     ) {
-
         return;
-
     }
 
     event.respondWith(
 
         (async () => {
 
-            const cache =
-
-                await caches.open(CACHE_NAME);
+            const cache = await caches.open(CACHE_NAME);
 
             try {
-
-                // Ưu tiên lấy phiên bản mới trên mạng
 
                 const response = await fetch(request);
 
                 if (response.ok) {
 
                     await cache.put(
-
                         request,
-
                         response.clone()
-
                     ).catch(() => {});
 
                 }
@@ -151,11 +114,7 @@ self.addEventListener("fetch", event => {
 
             } catch (error) {
 
-                // Khi mất mạng sẽ dùng bản đã lưu
-
-                const cached =
-
-                    await cache.match(request);
+                const cached = await cache.match(request);
 
                 if (cached) {
 
@@ -165,9 +124,9 @@ self.addEventListener("fetch", event => {
 
                 if (request.mode === "navigate") {
 
-                    const page =
-
-                        await cache.match("./index.html");
+                    const page = await cache.match(
+                        "./index.html"
+                    );
 
                     if (page) {
 

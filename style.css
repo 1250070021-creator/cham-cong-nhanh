@@ -2083,3 +2083,310 @@ dialog::backdrop {
     }
 
 }
+/* =========================================
+   CHẤM CÔNG NHANH V2.3
+   BLING BLING EDITION
+   DESIGN BY THĂNG QUANG
+========================================= */
+
+/* LOGO MÀU HỒNG */
+
+.brand-logo {
+
+    background-image:
+        url("./icons/chamcong.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    border-radius: 18px;
+
+    border: 1px solid #f9a8d4;
+
+    box-shadow:
+        0 5px 20px #ec489950,
+        0 0 10px #f9a8d440;
+
+}
+
+/* ẨN LOGO CŨ */
+
+.brand-logo svg {
+    display: none;
+}
+
+/* CHỮ KÝ THĂNG QUANG */
+
+.designer {
+
+    color: white;
+
+    background: linear-gradient(
+        110deg,
+        #be185d,
+        #ec4899,
+        #db2777
+    );
+
+    border: 1px solid #f9a8d4;
+
+    box-shadow:
+        0 3px 10px #ec489950;
+
+    font-weight: 800;
+
+}
+
+/* LOGO TRANG GIỚI THIỆU */
+
+.about-logo {
+
+    width: 105px;
+
+    height: 105px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 27px;
+
+}
+
+/* LOGO MỜ TRÊN THẺ LƯƠNG */
+
+.salary-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 145px;
+
+    height: 145px;
+
+    right: -12px;
+
+    top: -12px;
+
+    background-image:
+        url("./icons/chamcong.png");
+
+    background-size: contain;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.20;
+
+    transform: rotate(-12deg);
+
+    border-radius: 30px;
+
+    pointer-events: none;
+
+}
+
+/* =========================================
+   CHẾ ĐỘ XANH ĐEN BLING BLING
+========================================= */
+
+body.dark {
+
+    color-scheme: dark;
+
+    --primary: #38bdf8;
+
+    --primary-dark: #bae6fd;
+
+    --primary-light: #132e4b;
+
+    --background: #07111f;
+
+    --surface: #0f2035;
+
+    --text: #eff6ff;
+
+    --muted: #94a9c2;
+
+    --border: #203d5c;
+
+    --gradient: linear-gradient(
+        135deg,
+        #0ea5e9,
+        #1d4ed8,
+        #071b3b
+    );
+
+    --shadow: 0 6px 24px #00000030;
+
+    background: radial-gradient(
+        circle at 0% 0%,
+        #163e66,
+        transparent 45%
+    ), #07111f;
+
+    background-attachment: fixed;
+
+}
+
+/* LOGO XANH ĐEN */
+
+body.dark .brand-logo {
+
+    background-image:
+        url("./icons/chamcong2.png");
+
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 0 15px #38bdf850,
+        0 5px 20px #2563eb35;
+
+}
+
+/* CHỮ TÁC GIẢ XANH ĐEN */
+
+body.dark .designer {
+
+    background: linear-gradient(
+        110deg,
+        #0369a1,
+        #2563eb,
+        #0f172a
+    );
+
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 3px 15px #38bdf830;
+
+}
+
+/* THẺ LƯƠNG XANH ĐEN */
+
+body.dark .salary-card {
+
+    background: linear-gradient(
+        135deg,
+        #0284c7,
+        #1d4ed8,
+        #071b3b
+    );
+
+    border: 1px solid #38bdf850;
+
+    box-shadow:
+        0 10px 30px #0284c730;
+
+}
+
+body.dark .salary-card::before {
+
+    background-image:
+        url("./icons/chamcong2.png");
+
+}
+
+/* MENU XANH ĐEN */
+
+body.dark .bottom-nav {
+
+    background: #0f2035;
+
+    border-color: #203d5c;
+
+    box-shadow:
+        0 -5px 25px #00000030;
+
+}
+
+/* LỊCH CHẤM CÔNG */
+
+body.dark .day.worked {
+
+    background: #123d60;
+
+    color: #7dd3fc;
+
+}
+
+body.dark .day.today.worked {
+
+    background: #0284c7;
+
+    color: white;
+
+}
+
+body.dark .day.off {
+
+    background: #243044;
+
+    color: #94a3b8;
+
+}
+
+/* NÚT CHUYỂN CHẾ ĐỘ */
+
+body.dark .switch input:checked + .slider {
+
+    background: #0ea5e9;
+
+}
+
+/* THÔNG BÁO */
+
+body.dark .toast {
+
+    background: #123d60;
+
+    color: white;
+
+    border: 1px solid #38bdf8;
+
+}
+
+/* TÁC VỤ NHANH */
+
+body.dark .action-icon {
+
+    background: #16334f;
+
+    color: #7dd3fc;
+
+}
+
+body.dark .pink-dot {
+
+    background: #38bdf8;
+
+}
+
+/* TỐI ƯU MÀN HÌNH NHỎ */
+
+@media (max-width: 380px) {
+
+    .brand-logo {
+
+        width: 43px;
+
+        height: 43px;
+
+        border-radius: 13px;
+
+    }
+
+    .about-logo {
+
+        width: 90px;
+
+        height: 90px;
+
+        border-radius: 23px;
+
+    }
+
+}
