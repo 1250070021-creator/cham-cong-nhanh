@@ -12,7 +12,8 @@
     "theme_color": "#ec4899",
     "icons": [
         {
-            "src": "./icons/chamcong.png",
+            "src": "./icons/chamcong.png?v=5",
+            "sizes": "1254x1254",
             "type": "image/png",
             "purpose": "any"
         }
